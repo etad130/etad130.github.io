@@ -139,3 +139,52 @@ td.fill { color: var(--accent); font-weight: 600; }
   .nav a.hide-sm { display: none; }
   .row { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* Interactive 3D part viewers (assets/js/viewer.js) */
+.viewer { background: #fff; cursor: grab; }
+.viewer:active { cursor: grabbing; }
+.viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
+.viewer.ready canvas { opacity: 1; }
+.viewer.ready img { visibility: hidden; }
+.viewer .vbtn { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.92); color: var(--ink); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.viewer .vbtn:hover, .viewer .vbtn:focus-visible { background: var(--accent); color: #fff; border-color: var(--accent); transform: scale(1.06); }
+.viewer .vbtn:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 2px; }
+.viewer .hint { position: absolute; left: 12px; bottom: 12px; z-index: 2; font-size: .78rem; font-weight: 600; color: var(--muted); background: rgba(255,255,255,.92); border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.viewer.ready .hint { opacity: 1; }
+.viewer.touched .hint { opacity: 0; }
+.media.missing .vbtn, .media.missing .hint { display: none; }
+
+.vdialog { width: min(1040px, 94vw); height: min(780px, 88vh); padding: 0; border: none; border-radius: 20px; background: #fff; color: var(--ink); overflow: hidden; }
+.vdialog[open] { display: flex; flex-direction: column; }
+.vdialog::backdrop { background: rgba(27,36,48,.72); backdrop-filter: blur(4px); }
+.vd-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 14px 24px; border-bottom: 1px solid var(--line); }
+.vd-title { margin: 0; font-size: 1.2rem; }
+.vd-actions { display: flex; gap: 8px; }
+.vd-actions button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 .9rem var(--body); cursor: pointer; }
+.vd-actions button:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.vd-stage { position: relative; flex: 1; min-height: 0; cursor: grab; }
+.vd-stage:active { cursor: grabbing; }
+.vd-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vd-hint { margin: 0; padding: 10px 24px 14px; font-size: .85rem; text-align: center; }
+
+/* Interactive assembly (assets/js/assembly.js) */
+.asm { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; }
+.assembly-viewer { background: #fff; cursor: grab; }
+.assembly-viewer:active { cursor: grabbing; }
+.assembly-viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
+.assembly-viewer.ready canvas { opacity: 1; }
+.assembly-viewer.ready img { visibility: hidden; }
+.assembly-viewer .hint { position: absolute; left: 12px; bottom: 12px; z-index: 2; font-size: .78rem; font-weight: 600; color: var(--muted); background: rgba(255,255,255,.92); border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.assembly-viewer.ready .hint { opacity: 1; }
+.assembly-viewer.touched .hint { opacity: 0; }
+.asm-actions { margin-top: 16px; }
+button.btn { font: 600 1rem var(--body); cursor: pointer; border: 2px solid var(--accent); min-height: 44px; }
+button.btn.ghost { border-color: var(--ink); }
+.btn:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 2px; }
+.asm-actions:not(.live) { display: none; }
+.joint label.k { cursor: pointer; }
+.slider { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.slider input { flex: 1; min-width: 0; accent-color: var(--accent); height: 28px; cursor: pointer; }
+.slider output { font-family: var(--head); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; color: var(--accent); }
+.slider:not(.live) { display: none; }
+@media (max-width: 860px) { .asm { grid-template-columns: 1fr; } }

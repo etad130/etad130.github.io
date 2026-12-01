@@ -9,7 +9,10 @@ index.html                  Home: hero, projects, skills
 projects/phone-stand.html   Final project case study
 assets/css/style.css        All styles (colors match the presentation deck)
 assets/js/main.js           Shows a labeled placeholder for any missing image
+assets/js/viewer.js         Interactive 3D part viewers (three.js, loaded from jsDelivr)
+assets/js/assembly.js       Interactive 3D assembly with joint sliders, drive and fold animations
 assets/img/                 Photos and screenshots
+assets/models/phone-stand/  STL meshes for the 3D viewers (mm)
 ```
 
 ## Adding images
