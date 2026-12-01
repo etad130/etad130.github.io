@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adolfo Zapata · Design Portfolio</title>
+  <meta name="description" content="CAD and 3D printing portfolio by Adolfo Zapata: parts, assemblies, drawings and printed prototypes from ETAD 130.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Adolfo Zapata</a>
+    <nav class="nav">
+      <a href="projects/phone-stand.html#parts">Parts</a>
+      <a href="projects/phone-stand.html#assembly" class="hide-sm">Assembly</a>
+      <a href="projects/phone-stand.html#drawings" class="hide-sm">Drawings</a>
+      <a href="projects/phone-stand.html#printing">Printing</a>
+      <a href="projects/phone-stand.html#results">Results</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero dark">
+    <div class="wrap grid-2">
+      <div>
+        <p class="eyebrow">ETAD 130 · Design portfolio</p>
+        <h1>I design parts that move, then print them.</h1>
+        <p class="lede">CAD modeling, assemblies, technical drawings and 3D-printed prototypes, built in Autodesk Inventor and sliced in Bambu Studio.</p>
+        <div class="actions">
+          <a class="btn" href="projects/phone-stand.html">View final project</a>
+          <a class="btn ghost" href="#projects">All projects</a>
+        </div>
+      </div>
+      <figure class="media" style="aspect-ratio:4/3">
+        <img src="assets/img/phone-stand/hero.jpg" alt="Photo of the printed phone stand (add assets/img/phone-stand/hero.jpg)">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h2>Projects</h2>
+
+      <a class="project featured projects-grid" href="projects/phone-stand.html">
+        <div class="media">
+          <img src="assets/img/phone-stand/hero.jpg" alt="Phone stand photo (add assets/img/phone-stand/hero.jpg)">
+        </div>
+        <div class="body">
+          <p class="eyebrow">Final project · Fall 2026</p>
+          <h3 style="font-size:1.8rem">Foldable Desk Phone Stand</h3>
+          <p>A 360° swivel stand with a two-hinge arm that folds flat. Six parts modeled in Inventor, driven as one assembly, documented in drawings and printed on a Bambu P1S with M5 screws at the hinges.</p>
+          <ul class="tags">
+            <li>Inventor</li><li>Assembly &amp; drive</li><li>Drawings</li><li>Bambu Studio</li><li>FDM printing</li>
+          </ul>
+          <p class="more" style="margin-top:20px">Read the case study →</p>
+        </div>
+      </a>
+
+      <!-- More projects: duplicate a card, change the text and image, and point href at a page in /projects -->
+      <div class="grid-3 projects-grid">
+        <div class="project">
+          <div class="media"><img src="assets/img/project-2.jpg" alt="[Project 2 image]"></div>
+          <div class="body">
+            <p class="eyebrow">[Assignment]</p>
+            <h3>[Project 2 title]</h3>
+            <p>[One or two sentences: what you made and which tools or skills it shows.]</p>
+          </div>
+        </div>
+        <div class="project">
+          <div class="media"><img src="assets/img/project-3.jpg" alt="[Project 3 image]"></div>
+          <div class="body">
+            <p class="eyebrow">[Assignment]</p>
+            <h3>[Project 3 title]</h3>
+            <p>[One or two sentences: what you made and which tools or skills it shows.]</p>
+          </div>
+        </div>
+        <div class="project">
+          <div class="media"><img src="assets/img/project-4.jpg" alt="[Project 4 image]"></div>
+          <div class="body">
+            <p class="eyebrow">[Assignment]</p>
+            <h3>[Project 4 title]</h3>
+            <p>[One or two sentences: what you made and which tools or skills it shows.]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow">Skills</p>
+      <h2>What I can do</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>3D modeling</h3>
+          <p>Parametric parts in Autodesk Inventor: extrude, revolve, patterns, Combine (Boolean) cuts and custom work planes.</p>
+        </div>
+        <div class="card">
+          <h3>Assemblies &amp; motion</h3>
+          <p>Constrained assemblies with joints linked by parameter equations, driven to check full motion without collisions.</p>
+        </div>
+        <div class="card">
+          <h3>Technical drawings</h3>
+          <p>Orthographic part drawings with center marks and hole callouts, exploded presentations and assembly drawings with a BOM.</p>
+        </div>
+        <div class="card">
+          <h3>3D printing</h3>
+          <p>Slicing and multi-plate, multi-color prints in Bambu Studio on a Bambu P1S, with supports, walls and fit compensation tuned per part.</p>
+        </div>
+        <div class="card">
+          <h3>Design for fit</h3>
+          <p>Clearances for moving joints and hardware (M5 screws, nyloc nuts), checked against the print with calipers.</p>
+        </div>
+        <div class="card">
+          <h3>Cost &amp; waste</h3>
+          <p>Tracking filament use, support waste and material cost, and redesigning parts to print with less waste.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Adolfo Zapata</span>
+    <span>ETAD 130 portfolio</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

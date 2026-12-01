@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foldable Desk Phone Stand · Adolfo Zapata</title>
+  <meta name="description" content="ETAD 130 final project: a 360° swivel phone stand with a folding two-hinge arm, designed in Inventor and printed on a Bambu P1S.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="case">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../">Adolfo Zapata</a>
+    <nav class="nav">
+      <a href="#parts">Parts</a>
+      <a href="#assembly" class="hide-sm">Assembly</a>
+      <a href="#drawings" class="hide-sm">Drawings</a>
+      <a href="#printing">Printing</a>
+      <a href="#results">Results</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero dark">
+    <div class="wrap grid-2">
+      <div>
+        <p class="eyebrow">ETAD 130 · Final project · Fall 2026</p>
+        <h1>Foldable Desk Phone Stand</h1>
+        <p class="lede">A 360° swivel stand with a two-hinge arm that folds flat, designed in Autodesk Inventor and printed on a Bambu P1S.</p>
+        <ul class="toc">
+          <li><a href="#purpose">Purpose</a></li>
+          <li><a href="#inspiration">Inspiration</a></li>
+          <li><a href="#parts">Parts</a></li>
+          <li><a href="#modeling">Modeling</a></li>
+          <li><a href="#assembly">Assembly</a></li>
+          <li><a href="#drawings">Drawings</a></li>
+          <li><a href="#printing">Printing</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#next">Next steps</a></li>
+        </ul>
+      </div>
+      <figure class="media" style="aspect-ratio:4/3">
+        <img src="../assets/img/phone-stand/hero.jpg" alt="Printed stand holding a phone (add assets/img/phone-stand/hero.jpg)">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Purpose -->
+  <section id="purpose">
+    <div class="wrap">
+      <p class="eyebrow">Design purpose</p>
+      <h2>Hands-free viewing at eye level</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Who it's for</h3><p>Students and remote workers on video calls, recording, or reading at a desk.</p></div>
+        <div class="card"><h3>The problem</h3><p>Phones propped on books slide, tip over, and sit too low to look at comfortably.</p></div>
+        <div class="card"><h3>What it does</h3><p>Swivels 360°, adjusts height and tilt with three hinges, and folds flat for a backpack.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inspiration -->
+  <section id="inspiration">
+    <div class="wrap split">
+      <figure>
+        <div class="media" style="aspect-ratio:4/3">
+          <img src="../assets/img/phone-stand/inspiration.jpg" alt="Store-bought stand that inspired the design (add assets/img/phone-stand/inspiration.jpg)">
+        </div>
+        <figcaption>Source: Ocyclone, "Cell Phone Stand for Desk," Walmart.com product listing.</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">Inspiration</p>
+        <h2>Started from a store-bought stand</h2>
+        <div class="rows">
+          <div class="row"><span class="k">Kept</span><p>Weighted base, 360° swivel, adjustable arm, cradle with bottom hooks.</p></div>
+          <div class="row"><span class="k">Changed</span><p>Added a second arm with an elbow hinge, fork-and-tongue hinges on M5 screws, a lower arm that folds flat, a cable notch and rubber-foot recesses.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parts -->
+  <section id="parts">
+    <div class="wrap">
+      <p class="eyebrow">Parts</p>
+      <h2>Six parts, each with one job</h2>
+      <div class="grid-3">
+        <figure class="project">
+          <div class="media contain"><img src="../assets/img/phone-stand/part-base.png" alt="Base (part-base.png)"></div>
+          <div class="body"><h3>Base</h3><p>Weight and the swivel pocket.</p></div>
+        </figure>
+        <figure class="project">
+          <div class="media contain"><img src="../assets/img/phone-stand/part-hub.png" alt="Swivel Hub (part-hub.png)"></div>
+          <div class="body"><h3>Swivel Hub</h3><p>Spins 360° and holds the arm.</p></div>
+        </figure>
+        <figure class="project">
+          <div class="media contain"><img src="../assets/img/phone-stand/part-lower-arm.png" alt="Lower Arm (part-lower-arm.png)"></div>
+          <div class="body"><h3>Lower Arm</h3><p>Sets the height and folds flat.</p></div>
+        </figure>
+        <figure class="project">
+          <div class="media contain"><img src="../assets/img/phone-stand/part-upper-arm.png" alt="Upper Arm (part-upper-arm.png)"></div>
+          <div class="body"><h3>Upper Arm</h3><p>Forked ends; sets the reach.</p></div>
+        </figure>
+        <figure class="project">
+          <div class="media contain"><img src="../assets/img/phone-stand/part-cradle.png" alt="Phone Cradle (part-cradle.png)"></div>
+          <div class="body"><h3>Phone Cradle</h3><p>Holds the phone, with a cable notch.</p></div>
+        </figure>
+        <figure class="project">
+          <div class="media contain"><img src="../assets/img/phone-stand/part-pin.png" alt="Hinge Pin (part-pin.png)"></div>
+          <div class="body"><h3>Hinge Pin ×3</h3><p>Modeled in Inventor; replaced by M5 screws in the print for strength and adjustable tension.</p></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modeling -->
+  <section id="modeling">
+    <div class="wrap">
+      <p class="eyebrow">Modeling</p>
+      <h2>How it was built in Inventor</h2>
+      <div class="grid-3">
+        <div class="card"><div class="big">4</div><h3>Boolean cuts</h3><p>Combine-cut swivel pocket, hub ear gap, upper-arm forks and cable notch.</p></div>
+        <div class="card"><div class="big">3</div><h3>Advanced tools</h3><p>Revolve for the hinge pin, rectangular pattern for the feet, and Combine.</p></div>
+        <div class="card"><div class="big">1</div><h3>Custom plane</h3><p>An offset plane above the hub, used to sketch the cut between the ears.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Assembly -->
+  <section id="assembly">
+    <div class="wrap split">
+      <figure>
+        <div class="media contain" style="aspect-ratio:4/3">
+          <img src="../assets/img/phone-stand/assembly.png" alt="Assembly screenshot (add assets/img/phone-stand/assembly.png)">
+        </div>
+        <!-- Optional: export the drive video as .mp4 and replace the image above with:
+        <video src="../assets/img/phone-stand/drive.mp4" controls muted loop playsinline style="width:100%;border-radius:16px"></video> -->
+      </figure>
+      <div>
+        <p class="eyebrow">Assembly</p>
+        <h2>Four joints, one drive</h2>
+        <div class="rows">
+          <div class="row"><span class="k">Swivel</span><p>Hub turns 360° in the base.</p></div>
+          <div class="row"><span class="k">Lift</span><p>Lower arm sets height and folds flat.</p></div>
+          <div class="row"><span class="k">Elbow</span><p>Upper arm sets reach.</p></div>
+          <div class="row"><span class="k">Tilt</span><p>Cradle angles the phone.</p></div>
+        </div>
+        <p class="note" style="margin-top:16px">Lift, Elbow and Tilt are linked to the Swivel angle with parameter equations, so one Drive moves all four joints and shows the full motion without collisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exploded + drawings -->
+  <section id="drawings">
+    <div class="wrap">
+      <p class="eyebrow">Exploded view &amp; drawings</p>
+      <h2>How the parts stack, fully documented</h2>
+      <figure style="margin-bottom:32px">
+        <div class="media contain" style="aspect-ratio:16/9">
+          <img src="../assets/img/phone-stand/exploded.png" alt="Exploded view from the .ipn presentation (add assets/img/phone-stand/exploded.png)">
+        </div>
+        <figcaption>Base → swivel hub → lower arm → upper arm → cradle, with a screw at each of the three hinges.</figcaption>
+      </figure>
+      <div class="grid-3">
+        <figure>
+          <div class="media contain" style="aspect-ratio:11/8.5"><img src="../assets/img/phone-stand/drawing-hub.png" alt="Part drawing: Swivel Hub (drawing-hub.png)"></div>
+          <figcaption>Swivel Hub</figcaption>
+        </figure>
+        <figure>
+          <div class="media contain" style="aspect-ratio:11/8.5"><img src="../assets/img/phone-stand/drawing-upper-arm.png" alt="Part drawing: Upper Arm (drawing-upper-arm.png)"></div>
+          <figcaption>Upper Arm</figcaption>
+        </figure>
+        <figure>
+          <div class="media contain" style="aspect-ratio:11/8.5"><img src="../assets/img/phone-stand/drawing-assembly.png" alt="Assembly drawing with BOM (drawing-assembly.png)"></div>
+          <figcaption>Assembly drawing with BOM</figcaption>
+        </figure>
+      </div>
+      <p class="note" style="margin-top:20px">Every part is dimensioned in inches with orthographic views, center marks and hole callouts. [Optional: link PDFs of all drawings, e.g. <a href="../assets/docs/phone-stand-drawings.pdf">all drawings (PDF)</a>.]</p>
+    </div>
+  </section>
+
+  <!-- Printing -->
+  <section id="printing">
+    <div class="wrap split">
+      <figure>
+        <div class="media contain" style="aspect-ratio:4/3">
+          <img src="../assets/img/phone-stand/bambu-plates.png" alt="Bambu Studio screenshot of all sliced plates (add assets/img/phone-stand/bambu-plates.png)">
+        </div>
+      </figure>
+      <div>
+        <p class="eyebrow">Print setup</p>
+        <h2>Sliced in Bambu Studio for a P1S</h2>
+        <div class="rows">
+          <div class="row"><span class="k">Material</span><p>PLA in two colors: [color 1] and [color 2].</p></div>
+          <div class="row"><span class="k">Settings</span><p>0.20 mm layers, 3 walls, tree supports.</p></div>
+          <div class="row"><span class="k">Fit fixes</span><p>+0.15 mm hole compensation so the M5 screws pass; lower arm scaled to 96% thickness so it slides between the hub ears.</p></div>
+          <div class="row"><span class="k">Name</span><p>[How your name was added in Bambu]</p></div>
+          <div class="row"><span class="k">Boolean</span><p>[Which Boolean you did in Bambu]</p></div>
+          <div class="row"><span class="k">Print time</span><p>[__ h __ min] total, under the 8-hour limit.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prototype -->
+  <section class="dark">
+    <div class="wrap">
+      <p class="eyebrow">Prototype</p>
+      <h2>The printed stand</h2>
+      <div class="grid-2">
+        <figure>
+          <div class="media" style="aspect-ratio:4/3"><img src="../assets/img/phone-stand/printed-open.jpg" alt="Assembled stand holding a phone (printed-open.jpg)"></div>
+          <figcaption style="color:var(--soft)">Open, holding a phone</figcaption>
+        </figure>
+        <figure>
+          <div class="media" style="aspect-ratio:4/3"><img src="../assets/img/phone-stand/printed-folded.jpg" alt="Stand folded flat (printed-folded.jpg)"></div>
+          <figcaption style="color:var(--soft)">Folded flat</figcaption>
+        </figure>
+      </div>
+      <p style="margin-top:24px">Hinges use M5 screws, washers and nyloc nuts; tightening each nut sets how stiff that joint is.</p>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results">
+    <div class="wrap">
+      <p class="eyebrow">Design vs. print</p>
+      <h2>Critical dimensions</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Feature</th><th>Design</th><th>Printed</th><th>Difference</th><th>Why it matters</th></tr>
+          <tr><td>Hinge hole Ø</td><td>5.21 mm</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>M5 screw (5.0 mm) must pass through</td></tr>
+          <tr><td>Ear / fork gap</td><td>6.60 mm</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>Arm and tongue slide in without binding</td></tr>
+          <tr><td>Lower arm thickness</td><td>6.10 mm*</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>Leaves 0.25 mm clearance per side</td></tr>
+          <tr><td>Hub post Ø</td><td>6.10 mm</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>Must turn freely in the 6.35 mm base hole</td></tr>
+          <tr><td>Hub disk Ø</td><td>48.26 mm</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>Must drop into the 50.80 mm pocket</td></tr>
+          <tr><td>Cradle shelf depth</td><td>13.97 mm</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>Fits a phone in a case</td></tr>
+        </table>
+      </div>
+      <p class="note" style="margin-top:12px">*6.35 mm in CAD, printed at 96% thickness in Bambu for clearance. Measured with calipers.</p>
+
+      <h3 style="margin-top:56px">Material, waste and cost</h3>
+      <div class="formula">Waste % = (supports + purge + failed prints) ÷ total filament × 100</div>
+      <div class="grid-3">
+        <div class="card"><div class="big">[__ g]</div><h3>Total filament</h3><p>All plates, from Bambu Studio.</p></div>
+        <div class="card"><div class="big">[__%]</div><h3>Waste</h3><p>[__ g] waste ÷ [__ g] total. Target: 20% or less.</p></div>
+        <div class="card"><div class="big">$[__]</div><h3>Cost</h3><p>[__ g] × $[__] per gram (spool price ÷ 1,000 g).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Next steps -->
+  <section id="next">
+    <div class="wrap">
+      <p class="eyebrow">Limitations &amp; next steps</p>
+      <h2>What I'd improve next</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Limitation</th><th>Improvement</th></tr>
+          <tr><td>Light PLA base can tip when the phone reaches past it</td><td>Pocket under the base for steel washers or coins</td></tr>
+          <tr><td>Swivel hub is held only by gravity</td><td>Screw up through the base into the hub post</td></tr>
+          <tr><td>Clearances were fixed in the slicer, not the CAD</td><td>Model 0.25 mm clearance and 5.5 mm screw holes in Inventor</td></tr>
+          <tr><td>Supports under the hub add waste</td><td>Redesign the hub so it prints flat with no supports</td></tr>
+          <tr><td>Hinge friction loosens as the plastic wears</td><td>Rubber or TPU washers between each hinge face</td></tr>
+        </table>
+      </div>
+      <div class="actions">
+        <a class="btn ghost" href="../#projects">← All projects</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Adolfo Zapata</span>
+    <span>ETAD 130 portfolio</span>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
