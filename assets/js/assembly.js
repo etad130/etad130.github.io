@@ -26,7 +26,7 @@ const POSES = {
   folded: { swivel: 0, lift: 84, elbow: 38, tilt: -84 }
 };
 const LIMITS = {
-  swivel: [-180, 180], lift: [-60, 90], elbow: [0, 160], tilt: [-90, 90]
+  swivel: [-180, 180], lift: [-90, 90], elbow: [0, 160], tilt: [-90, 90]
 };
 
 function init(box) {
