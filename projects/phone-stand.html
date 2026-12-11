@@ -33,21 +33,24 @@
       <div>
         <p class="eyebrow">ETAD 130 · Final project · Fall 2026</p>
         <h1>Foldable Desk Phone Stand</h1>
-        <p class="lede">A 360° swivel stand with a two-hinge arm that folds flat, designed in Autodesk Inventor and printed on a Bambu P1S.</p>
+        <p class="lede">A 360° swivel stand with a two-hinge arm that folds flat, designed in Autodesk Inventor and printed in two colors on a Bambu P1S.</p>
         <ul class="toc">
           <li><a href="#purpose">Purpose</a></li>
           <li><a href="#inspiration">Inspiration</a></li>
+          <li><a href="#journey">Design journey</a></li>
           <li><a href="#parts">Parts</a></li>
           <li><a href="#modeling">Modeling</a></li>
           <li><a href="#assembly">Assembly</a></li>
           <li><a href="#drawings">Drawings</a></li>
           <li><a href="#printing">Printing</a></li>
+          <li><a href="#prototype">Prototype</a></li>
           <li><a href="#results">Results</a></li>
+          <li><a href="#cost">Waste &amp; cost</a></li>
           <li><a href="#next">Next steps</a></li>
         </ul>
       </div>
-      <figure class="media" style="aspect-ratio:4/3">
-        <img src="../assets/img/phone-stand/hero.jpg" alt="Printed stand holding a phone (add assets/img/phone-stand/hero.jpg)">
+      <figure class="media" style="aspect-ratio:3/4;max-width:420px;justify-self:center">
+        <img src="../assets/img/phone-stand/hero.jpg" alt="The printed blue and white stand holding a phone in a case">
       </figure>
     </div>
   </section>
@@ -57,10 +60,11 @@
     <div class="wrap">
       <p class="eyebrow">Design purpose</p>
       <h2>Hands-free viewing at eye level</h2>
-      <div class="grid-3">
-        <div class="card"><h3>Who it's for</h3><p>Students and remote workers on video calls, recording, or reading at a desk.</p></div>
+      <div class="grid-2" style="grid-template-columns:1fr 1fr">
+        <div class="card"><h3>Who it's for</h3><p>Students and anyone who watches, calls, reads or records on their phone at a desk.</p></div>
         <div class="card"><h3>The problem</h3><p>Phones propped on books slide, tip over, and sit too low to look at comfortably.</p></div>
         <div class="card"><h3>What it does</h3><p>Swivels 360°, adjusts height and tilt with three hinges, and folds flat for a backpack.</p></div>
+        <div class="card"><h3>Benefit</h3><p>One stand for calls, videos and charging, with a cable notch between the hooks.</p></div>
       </div>
     </div>
   </section>
@@ -69,18 +73,36 @@
   <section id="inspiration">
     <div class="wrap split">
       <figure>
-        <div class="media" style="aspect-ratio:4/3">
-          <img src="../assets/img/phone-stand/inspiration.jpg" alt="Store-bought stand that inspired the design (add assets/img/phone-stand/inspiration.jpg)">
+        <div class="media contain" style="aspect-ratio:1/1;background:#fff">
+          <img src="../assets/img/phone-stand/inspiration.jpg" alt="The OCYCLONE aluminum phone stand: black cradle, two-bar arm and swivel base">
         </div>
-        <figcaption>Source: Ocyclone, "Cell Phone Stand for Desk," Walmart.com product listing.</figcaption>
+        <figcaption>Source: Ocyclone, "Cell Phone Stand for Desk, Adjustable Foldable Desktop Phone Holder, 360 Degree Rotating," Walmart.com product listing.</figcaption>
       </figure>
       <div>
         <p class="eyebrow">Inspiration</p>
         <h2>Started from a store-bought stand</h2>
         <div class="rows">
-          <div class="row"><span class="k">Kept</span><p>Weighted base, 360° swivel, adjustable arm, cradle with bottom hooks.</p></div>
-          <div class="row"><span class="k">Changed</span><p>Added a second arm with an elbow hinge, fork-and-tongue hinges on M5 screws, a lower arm that folds flat, a cable notch and rubber-foot recesses.</p></div>
+          <div class="row"><span class="k">Kept</span><p>Weighted rectangular base, 360° swivel hub, adjustable arm, and a cradle with bottom hooks and a cable notch.</p></div>
+          <div class="row"><span class="k">Why</span><p>The store stand proved the layout works: a heavy base and a swivel keep the phone steady and let it face any direction. Its single arm limited reach, so I split it into two arms with an elbow to raise the phone higher and fold it flatter.</p></div>
+          <div class="row"><span class="k">Changed</span><p>Added a second arm with an elbow hinge for more reach, fork-and-tongue hinges clamped with bolts and nuts, a lower arm that folds flat, and rubber-foot recesses under the base.</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design journey -->
+  <section id="journey" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow">Design journey</p>
+      <h2>From sketch to printed stand</h2>
+      <p class="lede" style="max-width:44em">The stand changed at every stage. Each step below is a screenshot from my Inventor work, with the decision it led to.</p>
+      <div class="grid-3" style="margin-top:24px">
+        <figure class="card" style="padding:0;overflow:hidden"><div class="media contain darkbg" style="aspect-ratio:4/3;border-radius:0"><img src="../assets/img/phone-stand/journey-1.jpg" alt="Dimensioned 2D sketch of the lower arm in Inventor"></div><div style="padding:20px"><h3>1 · Sketch first</h3><p>Every part started as a fully dimensioned 2D sketch. The arm's ends are arcs centered on the holes, so it can rotate inside a fork without hitting it.</p></div></figure>
+        <figure class="card" style="padding:0;overflow:hidden"><div class="media contain darkbg" style="aspect-ratio:4/3;border-radius:0"><img src="../assets/img/phone-stand/journey-2.jpg" alt="Swivel hub with two ears cut by a Boolean"></div><div style="padding:20px"><h3>2 · Boolean cuts</h3><p>The hub's ears were made by cutting a gap out of one block with Combine on a custom offset plane. That left a .26″ slot for the .25″ arm.</p></div></figure>
+        <figure class="card" style="padding:0;overflow:hidden"><div class="media contain darkbg" style="aspect-ratio:4/3;border-radius:0"><img src="../assets/img/phone-stand/journey-3.jpg" alt="Hinge pin made with a revolve"></div><div style="padding:20px"><h3>3 · Revolved pin</h3><p>The hinge pin is one profile revolved 360°, sized at Ø.197″ (5 mm) to fit the Ø.205″ holes with a little clearance.</p></div></figure>
+        <figure class="card" style="padding:0;overflow:hidden"><div class="media contain darkbg" style="aspect-ratio:4/3;border-radius:0"><img src="../assets/img/phone-stand/journey-4.jpg" alt="All parts placed in the assembly before constraints"></div><div style="padding:20px"><h3>4 · Placing the parts</h3><p>All six parts were placed in one assembly, then joined with mate, flush, insert and angle constraints.</p></div></figure>
+        <figure class="card" style="padding:0;overflow:hidden"><div class="media contain darkbg" style="aspect-ratio:4/3;border-radius:0"><img src="../assets/img/phone-stand/journey-5.jpg" alt="Early assembly with the arm in the wrong pose"></div><div style="padding:20px"><h3>5 · Fixing the joints</h3><p>At first, turning the swivel also changed the arm's angle, and the cradle came in upside down. I measured the lift angle from the hub instead of the base and flipped the cradle's mate.</p></div></figure>
+        <figure class="card" style="padding:0;overflow:hidden"><div class="media contain darkbg" style="aspect-ratio:4/3;border-radius:0"><img src="../assets/img/phone-stand/journey-6.jpg" alt="Final constrained assembly"></div><div style="padding:20px"><h3>6 · Final assembly</h3><p>With the joints fixed, equations linked lift, elbow and tilt to the swivel so one Drive shows the whole motion. Then it went to Bambu Studio for printing.</p></div></figure>
       </div>
     </div>
   </section>
@@ -138,7 +160,7 @@
             <button type="button" class="vbtn" aria-label="Open Hinge Pin ×3 in 3D"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <span class="hint">Drag to rotate</span>
           </div>
-          <div class="body"><h3>Hinge Pin ×3</h3><p>Modeled in Inventor; replaced by M5 screws in the print for strength and adjustable tension.</p></div>
+          <div class="body"><h3>Hinge Pin ×3</h3><p>Modeled at Ø.197″ (5 mm). In the print, #10 × 1″ bolts and hex nuts replace it so each joint can be tightened.</p></div>
         </figure>
       </div>
     </div>
@@ -213,71 +235,125 @@
   <!-- Exploded + drawings -->
   <section id="drawings">
     <div class="wrap">
-      <p class="eyebrow">Exploded view &amp; drawings</p>
-      <h2>How the parts stack, fully documented</h2>
-      <figure style="margin-bottom:32px">
-        <div class="media contain" style="aspect-ratio:16/9">
-          <img src="../assets/img/phone-stand/exploded.png" alt="Exploded view from the .ipn presentation (add assets/img/phone-stand/exploded.png)">
+      <div class="split" style="align-items:center">
+        <figure>
+          <div class="media contain darkbg" style="aspect-ratio:1142/1394;max-width:480px">
+            <img src="../assets/img/phone-stand/exploded.png" alt="Exploded view of the phone stand from the Inventor presentation file">
+          </div>
+        </figure>
+        <div>
+          <p class="eyebrow">Exploded view</p>
+          <h2>How the parts stack</h2>
+          <div class="rows">
+            <div class="row"><span class="k">1. Base</span><p>Sits on the desk.</p></div>
+            <div class="row"><span class="k">2. Swivel hub</span><p>Post drops into the base hole.</p></div>
+            <div class="row"><span class="k">3. Lower arm</span><p>Pinned between the hub's ears.</p></div>
+            <div class="row"><span class="k">4. Upper arm</span><p>Fork wraps the lower arm's end.</p></div>
+            <div class="row"><span class="k">5. Cradle</span><p>Tongue fits the upper arm's other fork.</p></div>
+            <div class="row"><span class="k">Pins ×3</span><p>One through each hinge (#10 bolts in the print).</p></div>
+          </div>
         </div>
-        <figcaption>Base → swivel hub → lower arm → upper arm → cradle, with a screw at each of the three hinges.</figcaption>
-      </figure>
-      <div class="grid-3">
-        <figure>
-          <div class="media contain" style="aspect-ratio:11/8.5"><img src="../assets/img/phone-stand/drawing-hub.png" alt="Part drawing: Swivel Hub (drawing-hub.png)"></div>
-          <figcaption>Swivel Hub</figcaption>
-        </figure>
-        <figure>
-          <div class="media contain" style="aspect-ratio:11/8.5"><img src="../assets/img/phone-stand/drawing-upper-arm.png" alt="Part drawing: Upper Arm (drawing-upper-arm.png)"></div>
-          <figcaption>Upper Arm</figcaption>
-        </figure>
-        <figure>
-          <div class="media contain" style="aspect-ratio:11/8.5"><img src="../assets/img/phone-stand/drawing-assembly.png" alt="Assembly drawing with BOM (drawing-assembly.png)"></div>
-          <figcaption>Assembly drawing with BOM</figcaption>
-        </figure>
       </div>
-      <p class="note" style="margin-top:20px">Every part is dimensioned in inches with orthographic views, center marks and hole callouts. [Optional: link PDFs of all drawings, e.g. <a href="../assets/docs/phone-stand-drawings.pdf">all drawings (PDF)</a>.]</p>
+
+      <p class="eyebrow" style="margin-top:72px">Drawings</p>
+      <h2>Every part dimensioned in inches</h2>
+      <figure style="margin-top:24px">
+        <div class="media contain" style="aspect-ratio:1870/1210;background:#fff;border:1px solid var(--line)">
+          <img src="../assets/img/phone-stand/drawing-assembly.png" alt="Assembly drawing with balloons and bill of materials">
+        </div>
+        <figcaption>Assembly drawing with BOM: base, swivel hub, lower arm, upper arm, phone cradle, and the hinge pin used at three joints.</figcaption>
+      </figure>
+      <div class="drawing-grid">
+        <figure><div class="media" style="aspect-ratio:4/3"><a href="../assets/img/phone-stand/drawing-base.png" target="_blank" rel="noopener"><img src="../assets/img/phone-stand/drawing-base.png" alt="Base part drawing"></a></div><figcaption><b>Base</b> · Ø2.00 × .10 swivel pocket, Ø.25 pivot hole, 4.70 × 3.50 × .35 footprint</figcaption></figure>
+        <figure><div class="media" style="aspect-ratio:4/3"><a href="../assets/img/phone-stand/drawing-hub.png" target="_blank" rel="noopener"><img src="../assets/img/phone-stand/drawing-hub.png" alt="Swivel hub part drawing"></a></div><figcaption><b>Swivel Hub</b> · .26 ear gap, Ø.205 hinge hole, Ø1.90 disk and Ø.24 post</figcaption></figure>
+        <figure><div class="media" style="aspect-ratio:4/3"><a href="../assets/img/phone-stand/drawing-lower-arm.png" target="_blank" rel="noopener"><img src="../assets/img/phone-stand/drawing-lower-arm.png" alt="Lower arm part drawing"></a></div><figcaption><b>Lower Arm</b> · 3.00 hole spacing, .25 thick, R.30 rounded ends</figcaption></figure>
+        <figure><div class="media" style="aspect-ratio:4/3"><a href="../assets/img/phone-stand/drawing-upper-arm.png" target="_blank" rel="noopener"><img src="../assets/img/phone-stand/drawing-upper-arm.png" alt="Upper arm part drawing"></a></div><figcaption><b>Upper Arm</b> · .26 × 1.20 fork slots, .15 fork walls, 3.00 hole spacing</figcaption></figure>
+        <figure><div class="media" style="aspect-ratio:4/3"><a href="../assets/img/phone-stand/drawing-cradle.png" target="_blank" rel="noopener"><img src="../assets/img/phone-stand/drawing-cradle.png" alt="Phone cradle part drawing"></a></div><figcaption><b>Phone Cradle</b> · .25 tongue, .45 × .15 hook lip, 1.00 cable gap</figcaption></figure>
+        <figure><div class="media" style="aspect-ratio:4/3"><a href="../assets/img/phone-stand/drawing-pin.png" target="_blank" rel="noopener"><img src="../assets/img/phone-stand/drawing-pin.png" alt="Hinge pin part drawing"></a></div><figcaption><b>Hinge Pin</b> · Ø.197 body (5 mm), .60 long, .02 × 45° chamfer</figcaption></figure>
+      </div>
+      <p class="note" style="margin-top:20px">Full drawings (PDF):
+        <a href="../assets/docs/AZapata_PhoneStandAssembly.pdf">Assembly</a> ·
+        <a href="../assets/docs/AZapata_PhoneStandAssembly_ExplodedView.pdf">Exploded view</a> ·
+        <a href="../assets/docs/AZapata_Base.pdf">Base</a> ·
+        <a href="../assets/docs/AZapata_SwivelHub.pdf">Swivel Hub</a> ·
+        <a href="../assets/docs/AZapata_LowerArm.pdf">Lower Arm</a> ·
+        <a href="../assets/docs/AZapata_UpperArm.pdf">Upper Arm</a> ·
+        <a href="../assets/docs/AZapata_PhoneCradle.pdf">Phone Cradle</a> ·
+        <a href="../assets/docs/AZapata_HingePin.pdf">Hinge Pin</a></p>
     </div>
   </section>
 
   <!-- Printing -->
   <section id="printing">
-    <div class="wrap split">
-      <figure>
-        <div class="media contain" style="aspect-ratio:4/3">
-          <img src="../assets/img/phone-stand/bambu-plates.png" alt="Bambu Studio screenshot of all sliced plates (add assets/img/phone-stand/bambu-plates.png)">
-        </div>
-      </figure>
-      <div>
-        <p class="eyebrow">Print setup</p>
-        <h2>Sliced in Bambu Studio for a P1S</h2>
-        <div class="rows">
-          <div class="row"><span class="k">Material</span><p>PLA in two colors: [color 1] and [color 2].</p></div>
-          <div class="row"><span class="k">Settings</span><p>0.20 mm layers, 3 walls, tree supports.</p></div>
-          <div class="row"><span class="k">Fit fixes</span><p>+0.15 mm hole compensation so the M5 screws pass; lower arm scaled to 96% thickness so it slides between the hub ears.</p></div>
-          <div class="row"><span class="k">Name</span><p>[How your name was added in Bambu]</p></div>
-          <div class="row"><span class="k">Boolean</span><p>[Which Boolean you did in Bambu]</p></div>
-          <div class="row"><span class="k">Print time</span><p>[__ h __ min] total, under the 8-hour limit.</p></div>
-        </div>
+    <div class="wrap">
+      <p class="eyebrow">Printing</p>
+      <h2>Three plates in Bambu Studio for a P1S</h2>
+      <div class="grid-3" style="margin-top:24px">
+        <figure>
+          <h3>Plate 1 · Hub + lower arm</h3>
+          <div class="media contain" style="aspect-ratio:1118/745"><img src="../assets/img/phone-stand/plate-1.png" alt="Plate 1 sliced in blue: swivel hub and lower arm"></div>
+          <div class="stats"><img src="../assets/img/phone-stand/stats-1.png" alt="Plate 1: 14.06 g model, 3.82 g support, 17.88 g total, 49 min 37 s"></div>
+        </figure>
+        <figure>
+          <h3>Plate 2 · Upper arm + cradle</h3>
+          <div class="media contain" style="aspect-ratio:1118/745"><img src="../assets/img/phone-stand/plate-2.png" alt="Plate 2 sliced in white: upper arm and phone cradle standing upright"></div>
+          <div class="stats"><img src="../assets/img/phone-stand/stats-2.png" alt="Plate 2: 26.83 g model, 2.61 g support, 29.45 g total, 1 h 3 min"></div>
+        </figure>
+        <figure>
+          <h3>Plate 3 · Base with name</h3>
+          <div class="media contain" style="aspect-ratio:1118/745"><img src="../assets/img/phone-stand/plate-3.png" alt="Plate 3 sliced in blue: the base lying flat with the name engraved"></div>
+          <div class="stats"><img src="../assets/img/phone-stand/stats-3.png" alt="Plate 3: 59.85 g, no support, 1 h 7 min"></div>
+        </figure>
       </div>
+      <p class="note" style="margin-top:16px"><b>Total print time:</b> 49 min 37 s + 1 h 3 min + 1 h 7 min = <b>2 h 59 min 37 s</b>, under the 8-hour limit. Every plate shows 0 filament changes.</p>
+
+      <div class="split" style="margin-top:56px">
+        <div>
+          <h3>Print settings</h3>
+          <div class="rows">
+            <div class="row"><span class="k">Material</span><p>Bambu PLA Basic in Blue (10601) for the base, hub and lower arm, and Jade White (10100) for the upper arm and cradle.</p></div>
+            <div class="row"><span class="k">Settings</span><p>0.20 mm layers, 3 walls, 15% grid infill (40% on the base for weight), tree supports on the build plate only.</p></div>
+            <div class="row"><span class="k">Fit fixes</span><p>+0.15 mm X-Y hole compensation so the bolts pass through; lower arm scaled to 96% and cradle to 98% so they slide into the forks.</p></div>
+            <div class="row"><span class="k">Name</span><p>"Adolfo" added with the Bambu Text tool on top of the base.</p></div>
+            <div class="row"><span class="k">Boolean</span><p>Mesh Boolean cuts the name 0.8 mm into the base.</p></div>
+          </div>
+        </div>
+        <p class="note">Orange tabs in Bambu Studio mark settings changed from the default 0.20 mm Standard profile: hole compensation (Quality), wall loops (Strength) and supports (Support).</p>
+      </div>
+      <figure style="margin-top:24px">
+        <div class="media contain" style="aspect-ratio:1838/858;background:#F4F2EE"><a href="../assets/img/phone-stand/print-settings.png" target="_blank" rel="noopener"><img src="../assets/img/phone-stand/print-settings.png" alt="Bambu Studio process settings: Quality, Precision, Strength and Support tabs"></a></div>
+      </figure>
     </div>
   </section>
 
   <!-- Prototype -->
-  <section class="dark">
+  <section id="prototype" class="dark">
     <div class="wrap">
       <p class="eyebrow">Prototype</p>
       <h2>The printed stand</h2>
-      <div class="grid-2">
+      <div class="photos-3">
         <figure>
-          <div class="media" style="aspect-ratio:4/3"><img src="../assets/img/phone-stand/printed-open.jpg" alt="Assembled stand holding a phone (printed-open.jpg)"></div>
-          <figcaption style="color:var(--soft)">Open, holding a phone</figcaption>
+          <div class="media" style="aspect-ratio:3/4"><img src="../assets/img/phone-stand/hero.jpg" alt="Stand holding a phone in a case"></div>
+          <figcaption style="color:var(--soft)">Holding a phone in a case</figcaption>
         </figure>
         <figure>
-          <div class="media" style="aspect-ratio:4/3"><img src="../assets/img/phone-stand/printed-folded.jpg" alt="Stand folded flat (printed-folded.jpg)"></div>
-          <figcaption style="color:var(--soft)">Folded flat</figcaption>
+          <div class="media" style="aspect-ratio:3/4"><img src="../assets/img/phone-stand/printed-empty.jpg" alt="Empty stand showing the hooks and cable notch"></div>
+          <figcaption style="color:var(--soft)">Hooks and cable notch</figcaption>
+        </figure>
+        <figure>
+          <div class="media" style="aspect-ratio:4/3"><img src="../assets/img/phone-stand/printed-hinges.jpg" alt="Arms held in hand showing bolts and hex nuts at the hinges"></div>
+          <figcaption style="color:var(--soft)">Bolts and hex nuts at the hinges</figcaption>
         </figure>
       </div>
-      <p style="margin-top:24px">Hinges use M5 screws, washers and nyloc nuts; tightening each nut sets how stiff that joint is.</p>
+      <p style="margin-top:24px">Each hinge uses a #10 × 1″ machine bolt and hex nut; tightening the nut clamps the fork walls so the arm holds its angle.</p>
+      <h3 style="margin-top:40px">Issues I ran into</h3>
+      <div class="rows">
+        <div class="row"><span class="k">Loose hinges</span><p>My printed pin held the parts in line but couldn't squeeze the joint, so the arm flopped. Switching to the classroom's #10 bolts and hex nuts let me tighten each joint.</p></div>
+        <div class="row"><span class="k">Tight slots</span><p>The ear gap printed small (0.241″), so the full 0.250″ arm wouldn't fit. Scaling the arm to 96% and the cradle to 98% in Bambu fixed the fit.</p></div>
+        <div class="row"><span class="k">Hub lifting</span><p>The hub sits in the base by gravity and lifted out when I moved the arm, so I hot glued it down.</p></div>
+        <div class="row"><span class="k">Name Boolean</span><p>Bambu's Mesh Boolean failed on my name in a bold font because the letters overlapped themselves. Regular Arial cut cleanly.</p></div>
+        <div class="row"><span class="k">Short screws</span><p>The bolts were too short to add washers, so all the tension rests on the nut.</p></div>
+      </div>
     </div>
   </section>
 
@@ -285,27 +361,53 @@
   <section id="results">
     <div class="wrap">
       <p class="eyebrow">Design vs. print</p>
-      <h2>Critical dimensions</h2>
+      <h2>Critical dimensions (inches)</h2>
       <div class="table-wrap">
         <table>
           <tr><th>Feature</th><th>Design</th><th>Printed</th><th>Difference</th><th>Why it matters</th></tr>
-          <tr><td>Hinge hole Ø</td><td>5.21 mm</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>M5 screw (5.0 mm) must pass through</td></tr>
-          <tr><td>Ear / fork gap</td><td>6.60 mm</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>Arm and tongue slide in without binding</td></tr>
-          <tr><td>Lower arm thickness</td><td>6.10 mm*</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>Leaves 0.25 mm clearance per side</td></tr>
-          <tr><td>Hub post Ø</td><td>6.10 mm</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>Must turn freely in the 6.35 mm base hole</td></tr>
-          <tr><td>Hub disk Ø</td><td>48.26 mm</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>Must drop into the 50.80 mm pocket</td></tr>
-          <tr><td>Cradle shelf depth</td><td>13.97 mm</td><td class="fill">[__ mm]</td><td class="fill">[__]</td><td>Fits a phone in a case</td></tr>
+          <tr><td>Hinge hole Ø</td><td>0.205</td><td>0.2015</td><td>−0.0035</td><td>Bolt must pass through freely</td></tr>
+          <tr><td>Ear / fork gap</td><td>0.260</td><td>0.241</td><td class="worst">−0.019</td><td>Arm and tongue slide in without binding</td></tr>
+          <tr><td>Lower arm thickness</td><td>0.250</td><td>0.239</td><td class="worst">−0.011</td><td>Clearance in the hub ears and fork</td></tr>
+          <tr><td>Cradle tongue thickness</td><td>0.250</td><td>0.243</td><td>−0.007</td><td>Snug fit in the upper arm's fork</td></tr>
+          <tr><td>Hub post Ø</td><td>0.240</td><td>0.236</td><td>−0.004</td><td>Turns freely in the 0.250 base hole</td></tr>
+          <tr><td>Hub disk Ø</td><td>1.900</td><td>1.890</td><td class="worst">−0.010</td><td>Drops into the 2.000 base pocket</td></tr>
         </table>
       </div>
-      <p class="note" style="margin-top:12px">*6.35 mm in CAD, printed at 96% thickness in Bambu for clearance. Measured with calipers.</p>
-
-      <h3 style="margin-top:56px">Material, waste and cost</h3>
-      <div class="formula">Waste % = (supports + purge + failed prints) ÷ total filament × 100</div>
-      <div class="grid-3">
-        <div class="card"><div class="big">[__ g]</div><h3>Total filament</h3><p>All plates, from Bambu Studio.</p></div>
-        <div class="card"><div class="big">[__%]</div><h3>Waste</h3><p>[__ g] waste ÷ [__ g] total. Target: 20% or less.</p></div>
-        <div class="card"><div class="big">$[__]</div><h3>Cost</h3><p>[__ g] × $[__] per gram (spool price ÷ 1,000 g).</p></div>
+      <p class="note" style="margin-top:12px">Difference = printed − design. Each printed value is the average of 3 caliper readings. Red marks the three largest differences.</p>
+      <div class="grid-3" style="margin-top:32px">
+        <div class="card"><h3>How big is it?</h3><p>Every size came out slightly small. 0.010″ is about 0.25 mm, roughly the thickness of one 0.20 mm print layer, so the printer was accurate overall.</p></div>
+        <div class="card"><h3>Why it happened</h3><p>PLA shrinks a little as it cools. The ear gap is an open slot, so plastic squished outward from each wall closed it up, and hole compensation only enlarges round holes. The arm and tongue are thinner mostly because I scaled them to 96% and 98% on purpose.</p></div>
+        <div class="card"><h3>Why it matters</h3><p>A hinge only has a few thousandths of clearance. The 0.239″ arm fits the 0.241″ gap with just 0.002″ to spare. Next time I'd build that clearance into the CAD instead of fixing it in the slicer.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Waste & cost -->
+  <section id="cost">
+    <div class="wrap">
+      <p class="eyebrow">Waste &amp; cost</p>
+      <h2>Material used, wasted and spent</h2>
+      <div class="formula">Waste % = (prime tower + purged filament) ÷ total filament × 100</div>
+      <div class="grid-3">
+        <div class="card"><div class="big">107 g</div><h3>Total filament</h3><p>17.88 + 29.45 + 59.85 g across the three plates.</p></div>
+        <div class="card"><div class="big">0%</div><h3>Waste</h3><p>(0 g tower + 0 g purge) ÷ 107.18 × 100. Each plate printed in one color. Limit: 20%.</p></div>
+        <div class="card"><div class="big">$1.61</div><h3>Cost</h3><p>107.18 g × $0.01499 per gram ($14.99 MSRP per 1 kg spool).</p></div>
+      </div>
+      <h3 style="margin-top:48px">Cost by color</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Filament</th><th>Plates</th><th>Grams</th><th>Cost</th></tr>
+          <tr><td>PLA Basic Blue (10601)</td><td>1 + 3</td><td>77.73</td><td>$1.17</td></tr>
+          <tr><td>PLA Basic Jade White (10100)</td><td>2</td><td>29.45</td><td>$0.44</td></tr>
+          <tr><td><b>Total</b></td><td></td><td><b>107.18</b></td><td class="fill">$1.61</td></tr>
+        </table>
+      </div>
+      <div class="msrp">
+        <figure><div class="media" style="aspect-ratio:1060/400"><img src="../assets/img/phone-stand/msrp-blue.png" alt="Bambu Lab store: PLA Basic Blue (10601), $14.99 USD"></div></figure>
+        <figure><div class="media" style="aspect-ratio:1060/400"><img src="../assets/img/phone-stand/msrp-white.png" alt="Bambu Lab store: PLA Basic Jade White (10100), $14.99 USD"></div></figure>
+      </div>
+      <p class="note" style="margin-top:12px">MSRP from the Bambu Lab US store, PLA Basic 1 kg refill. Supports (6.43 g) are included in the grams.</p>
+      <p style="margin-top:16px"><b>What it means:</b> printing each color on its own plate meant no filament changes, so there was no prime tower or purge and 0% waste, well under the 20% limit. The whole stand costs about $1.61 in plastic, and the biggest saving left would be redesigning the hub so it needs no supports.</p>
     </div>
   </section>
 
@@ -317,15 +419,23 @@
       <div class="table-wrap">
         <table>
           <tr><th>Limitation</th><th>Improvement</th></tr>
-          <tr><td>Light PLA base can tip when the phone reaches past it</td><td>Pocket under the base for steel washers or coins</td></tr>
-          <tr><td>Swivel hub is held only by gravity</td><td>Screw up through the base into the hub post</td></tr>
-          <tr><td>Clearances were fixed in the slicer, not the CAD</td><td>Model 0.25 mm clearance and 5.5 mm screw holes in Inventor</td></tr>
-          <tr><td>Supports under the hub add waste</td><td>Redesign the hub so it prints flat with no supports</td></tr>
-          <tr><td>Hinge friction loosens as the plastic wears</td><td>Rubber or TPU washers between each hinge face</td></tr>
+          <tr><td>Swivel hub is held only by gravity and would lift out, so I hot glued it down</td><td>Snap-fit post: split halves with a lip that catches under the base</td></tr>
+          <tr><td>Modeled hinge pin can't clamp, so it gives no tension</td><td>Design for screws and nuts, or print larger threaded pins with knobs</td></tr>
+          <tr><td>Screws too short for washers; tension rests on the nut</td><td>Longer screws with washers</td></tr>
+          <tr><td>Clearances were fixed in the slicer, not the CAD</td><td>Model the clearance and screw-hole sizes in Inventor</td></tr>
+          <tr><td>Can only hold light phones; heavier phones make the stand tip over</td><td>Go back to using two arms for more support</td></tr>
+          <tr><td>Supports under the hub add 6.43 g of extra filament</td><td>Redesign the hub to print flat with no supports</td></tr>
         </table>
       </div>
+      <p style="margin-top:20px"><b>Main challenge:</b> creating tension in the hinges. My modeled pin couldn't clamp the joints, so I switched to the screws and hex nuts provided for classroom use.</p>
+      <h3 style="margin-top:48px">What I learned</h3>
+      <div class="grid-3">
+        <div class="card"><h3>Design for the hardware</h3><p>A smooth pin looks right in CAD but can't hold an angle. Designing around real screws and nuts from the start would have saved a redesign.</p></div>
+        <div class="card"><h3>Plan clearance in CAD</h3><p>Printed parts come out slightly small, and slots close up more than holes. Clearances belong in the model, not as slicer fixes after the fact.</p></div>
+        <div class="card"><h3>Constraints need the right reference</h3><p>Measuring an angle from the wrong plane made joints fight each other. Picking the right reference made one Drive move the whole stand cleanly.</p></div>
+      </div>
       <div class="actions">
-        <a class="btn ghost" href="../#projects">← All projects</a>
+        <a class="btn ghost" href="../">← Home</a>
       </div>
     </div>
   </section>
