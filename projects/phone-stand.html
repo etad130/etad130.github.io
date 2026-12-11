@@ -196,7 +196,7 @@
       <div>
         <p class="eyebrow">Assembly</p>
         <h2>Four joints, one drive</h2>
-        <p>Rebuilt from the part files with the same hinge positions as the Inventor assembly. Move a joint below and the parts it drives light up.</p>
+        <p>Rebuilt from the part files with the same hinge positions as the Inventor assembly. Move a joint below and the parts it drives light up. Collision detection stops any move that would push one part into another, and the part it would hit flashes red.</p>
         <div class="rows">
           <div class="row joint" data-joint="swivel">
             <label class="k" for="j-swivel">Swivel</label>
@@ -453,7 +453,8 @@
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.6/build/index.module.js"
 } }
 </script>
 <script type="module" src="../assets/js/viewer.js"></script>

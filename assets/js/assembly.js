@@ -6,6 +6,7 @@
 //                         → Elbow (upper arm) → Tilt (cradle)
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { MeshBVH } from 'three-mesh-bvh';
 import { loadGeometry, buildPart, makeScene, makeRenderer, fit } from './viewer.js';
 
 const D = THREE.MathUtils.degToRad;
@@ -22,10 +23,10 @@ const FORK = 7.11;      // half-width of the forks and hub ears
 // elbow = angle between the arms (°), tilt = cradle hinge (°)
 const POSES = {
   open: { swivel: 0, lift: 20, elbow: 75, tilt: -5 },
-  folded: { swivel: 0, lift: 84, elbow: 6, tilt: -84 }
+  folded: { swivel: 0, lift: 84, elbow: 38, tilt: -84 }
 };
 const LIMITS = {
-  swivel: [-180, 180], lift: [0, 90], elbow: [0, 160], tilt: [-90, 90]
+  swivel: [-180, 180], lift: [-60, 90], elbow: [0, 160], tilt: [-90, 90]
 };
 
 function init(box) {
@@ -88,6 +89,7 @@ function init(box) {
       part.group.matrix.copy(p.m);
       p.parent.add(part.group);
       if (p.joint) moving[p.joint].push(part.group);
+      p.mesh = part.group.children[0];
       return part;
     })
   );
@@ -105,7 +107,7 @@ function init(box) {
     input.min = LIMITS[j][0];
     input.max = LIMITS[j][1];
     input.value = state[j];
-    input.addEventListener('input', () => { stopAnim(); state[j] = +input.value; apply(); });
+    input.addEventListener('input', () => { stopAnim(); tryApply({ [j]: +input.value }); });
     const on = () => highlight(j, true), off = () => highlight(j, false);
     row.addEventListener('pointerenter', on);
     row.addEventListener('pointerleave', off);
@@ -113,11 +115,51 @@ function init(box) {
     input.addEventListener('blur', off);
   });
 
-  function apply() {
+  function pose() {
     swivel.rotation.y = D(state.swivel);
     lift.rotation.x = -D(state.lift);
     elbow.rotation.x = D(90 - state.elbow);
     tilt.rotation.x = D(state.tilt);
+  }
+
+  // ----- Collision detection -----
+  // Each solid part (not the pins) gets a bounding-volume tree. A pose is
+  // only accepted if no checked pair of parts overlaps, so nothing can clip.
+  let pairs = [];
+  const rel = new THREE.Matrix4();
+  function hitPair() {
+    if (!pairs.length) return null;
+    root.updateMatrixWorld(true);
+    for (const [a, b] of pairs) {
+      rel.copy(a.mesh.matrixWorld).invert().multiply(b.mesh.matrixWorld);
+      if (a.mesh.geometry.boundsTree.intersectsGeometry(b.mesh.geometry, rel)) return [a, b];
+    }
+    return null;
+  }
+  let flashT = 0;
+  function flash(hit) {
+    const hint = box.querySelector('.hint');
+    hit.forEach((p) => p.mesh.material.color.setHex(0xc62828));
+    if (hint) { hint.textContent = `Blocked: ${hit[0].label} would hit ${hit[1].label}`; box.classList.remove('touched'); }
+    clearTimeout(flashT);
+    flashT = setTimeout(() => {
+      hit.forEach((p) => p.mesh.material.color.setHex(p.mesh.userData.base ?? p.color0));
+      if (hint) hint.textContent = 'Drag to rotate · double-click to reset';
+    }, 700);
+  }
+  // Move to a new pose; if it would make two parts overlap, stay put.
+  function tryApply(next) {
+    const prev = { ...state };
+    Object.assign(state, next);
+    pose();
+    const hit = hitPair();
+    if (hit) { Object.assign(state, prev); pose(); flash(hit); apply(); return false; }
+    apply();
+    return true;
+  }
+
+  function apply() {
+    pose();
     for (const j in inputs) {
       inputs[j].value = Math.round(state[j]);
       outputs[j].textContent = `${Math.round(state[j])}°`;
@@ -142,9 +184,9 @@ function init(box) {
     anim = (now) => {
       const k = Math.min(1, (now - t0) / ms);
       const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      for (const j in target) state[j] = from[j] + (target[j] - from[j]) * e;
-      apply();
-      if (k === 1) stopAnim();
+      const next = {};
+      for (const j in target) next[j] = from[j] + (target[j] - from[j]) * e;
+      if (!tryApply(next) || k === 1) stopAnim();
     };
   }
 
@@ -158,11 +200,13 @@ function init(box) {
     anim = (now) => {
       const k = ((now - t0) % ms) / ms;
       const w = Math.sin(k * Math.PI * 2);
-      state.swivel = ((start.swivel + 360 * k + 180) % 360) - 180;
-      state.lift = POSES.open.lift + 18 * w;
-      state.elbow = POSES.open.elbow - 22 * w;
-      state.tilt = POSES.open.tilt + 12 * Math.sin(k * Math.PI * 4);
-      apply();
+      const ok = tryApply({
+        swivel: ((start.swivel + 360 * k + 180) % 360) - 180,
+        lift: POSES.open.lift + 18 * w,
+        elbow: POSES.open.elbow - 22 * w,
+        tilt: POSES.open.tilt + 12 * Math.sin(k * Math.PI * 4)
+      });
+      if (!ok) stopAnim();
     };
   }
 
@@ -196,6 +240,24 @@ function init(box) {
   Promise.all(loads).then(() => {
     fit(renderer, camera, box);
     frame();
+    // Build collision trees, then check every pair of solid parts. A pair that
+    // already touches in the starting pose is a designed contact (the hub
+    // sitting in its pocket, a hinge fit), so it is left out of the checks.
+    const names = { base: 'the base', hub: 'the swivel hub', 'lower-arm': 'the lower arm', 'upper-arm': 'the upper arm', cradle: 'the cradle' };
+    const solids = parts.filter((p) => p.file !== 'pin');
+    solids.forEach((p) => {
+      p.label = names[p.file] || p.file;
+      p.color0 = p.mesh.material.color.getHex();
+      p.mesh.geometry.boundsTree = new MeshBVH(p.mesh.geometry);
+    });
+    const all = [];
+    for (let i = 0; i < solids.length; i++) for (let k = i + 1; k < solids.length; k++) all.push([solids[i], solids[k]]);
+    pose();
+    root.updateMatrixWorld(true);
+    pairs = all.filter(([a, b]) => {
+      rel.copy(a.mesh.matrixWorld).invert().multiply(b.mesh.matrixWorld);
+      return !a.mesh.geometry.boundsTree.intersectsGeometry(b.mesh.geometry, rel);
+    });
     box.classList.add('ready');
     document.querySelectorAll('.asm-actions, .slider').forEach((el) => el.classList.add('live'));
   }).catch(() => {});
